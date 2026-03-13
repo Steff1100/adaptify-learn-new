@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lora:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm Amber + Teal - Educational & Motivating */
+    --primary: 38 92% 50%;          /* Amber - energy, motivation */
+    --primary-hover: 38 92% 45%;    /* Darker amber for hover */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 170 65% 35%;       /* Teal - progress, completion */
+    --secondary-foreground: 0 0% 100%;
+    
+    --accent: 270 65% 55%;          /* Purple - achievements */
+    --accent-foreground: 0 0% 100%;
+    
+    --success: 142 70% 40%;         /* Green - correct answers */
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 90% 50%;          /* Warning */
+    --warning-foreground: 0 0% 100%;
+    
+    --background: 40 20% 97%;       /* Warm cream */
+    --foreground: 215 25% 20%;      /* Dark slate */
+    
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 20%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 20%;
+    
+    --muted: 40 10% 92%;
+    --muted-foreground: 215 15% 40%;
+    
+    --border: 40 10% 85%;
+    --input: 40 10% 85%;
+    --ring: 38 92% 50%;
+    
+    /* XP & Level Colors */
+    --xp-gold: 45 95% 55%;
+    --streak-fire: 20 90% 55%;
+    --level-purple: 270 65% 55%;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(215 25% 20% / 0.05);
+    --shadow: 0 1px 3px 0 hsl(215 25% 20% / 0.1), 0 1px 2px -1px hsl(215 25% 20% / 0.1);
+    --shadow-md: 0 4px 6px -1px hsl(215 25% 20% / 0.1), 0 2px 4px -2px hsl(215 25% 20% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(215 25% 20% / 0.1), 0 4px 6px -4px hsl(215 25% 20% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(215 25% 20% / 0.1), 0 8px 10px -6px hsl(215 25% 20% / 0.1);
+    --shadow-glow: 0 0 20px hsl(38 92% 50% / 0.3);
+    --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.25);
+    
+    /* Code Block Colors */
+    --code-bg: 215 25% 15%;
+    --code-text: 40 20% 95%;
+    --code-keyword: 270 70% 70%;
+    --code-string: 142 65% 65%;
+    --code-comment: 215 15% 50%;
+
+    /* Misc */
+    --tracking-normal: 0em;
+    
+    /* Charts */
+    --chart-1: 38 92% 50%;
+    --chart-2: 170 65% 35%;
+    --chart-3: 270 65% 55%;
+    --chart-4: 200 80% 45%;
+    --chart-5: 45 95% 55%;
+    
+    /* Sidebar */
+    --sidebar: 40 20% 96%;
+    --sidebar-foreground: 215 25% 20%;
+    --sidebar-primary: 38 92% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 170 65% 35%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 40 10% 85%;
+    --sidebar-ring: 38 92% 50%;
+    
+    /* Fonts */
+    --font-sans: 'DM Sans', sans-serif;
+    --font-serif: 'Lora', serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    
+    /* Spacing & Radius */
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --primary: 38 92% 55%;
+    --primary-hover: 38 92% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 170 65% 45%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --accent: 270 70% 60%;
+    --accent-foreground: 0 0% 100%;
+    
+    --success: 142 65% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 90% 55%;
+    --warning-foreground: 0 0% 100%;
+    
+    --background: 215 30% 8%;
+    --foreground: 40 20% 95%;
+    
+    --card: 215 30% 12%;
+    --card-foreground: 40 20% 95%;
+    
+    --popover: 215 30% 12%;
+    --popover-foreground: 40 20% 95%;
+    
+    --muted: 215 25% 15%;
+    --muted-foreground: 40 10% 65%;
+    
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 38 92% 55%;
+    
+    --sidebar: 215 30% 10%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 38 92% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 170 65% 45%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 215 20% 20%;
+    --sidebar-ring: 38 92% 55%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif), 'Lora', Georgia, serif;
+  }
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(38 92% 50% / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(38 92% 50% / 0.5); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slide-up {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes count-up {
+  0% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes confetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.2), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+/* Stagger animations */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* XP Progress Bar */
+.xp-bar {
+  background: linear-gradient(90deg, hsl(38 92% 50%), hsl(45 95% 55%));
+  position: relative;
+  overflow: hidden;
+}
+
+.xp-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+/* Streak Fire Effect */
+.streak-fire {
+  background: linear-gradient(135deg, hsl(20 90% 55%), hsl(38 90% 50%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px hsl(20 90% 55% / 0.5));
+}
+
+/* Level Badge */
+.level-badge {
+  background: linear-gradient(135deg, hsl(270 65% 55%), hsl(270 70% 45%));
+  box-shadow: 0 0 20px hsl(270 65% 55% / 0.4);
+}
+
+/* Glass Card */
+.glass-card {
+  background: hsl(0 0% 100% / 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(0 0% 100% / 0.2);
+}
+
+.dark .glass-card {
+  background: hsl(215 30% 12% / 0.7);
+  border: 1px solid hsl(215 20% 20% / 0.3);
+}
+
+/* Progress Ring */
+.progress-ring {
+  transform: rotate(-90deg);
+}
+
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.5s ease-out;
+}
+
+/* Achievement Unlock */
+.achievement-unlock {
+  animation: bounce-in 0.6s ease-out;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(40 10% 92%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(40 10% 70%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(40 10% 60%);
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: hsl(215 25% 15%);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: hsl(215 20% 25%);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: hsl(215 20% 35%);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom styles for code blocks */
+pre code {
+  @apply text-inherit bg-transparent p-0;
+}
+
+.prose pre {
+  @apply bg-[#1e1e1e] text-[#d4d4d4] border-none;
+}
+
+/* Specific styling for the custom pre in App.tsx */
+pre.bg-muted {
+  background-color: #1e1e1e !important;
+  color: #d4d4d4 !important;
+  border-left: 4px solid hsl(var(--primary));
+}
+
+/* Add some spacing to the prose elements */
+.prose p {
+  @apply mb-4 leading-relaxed;
+}
+
+.prose h2 {
+  @apply mt-8 mb-4 border-b pb-2 text-2xl font-bold;
+}
+
+.prose h3 {
+  @apply mt-6 mb-3 text-xl font-semibold;
+}
